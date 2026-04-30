@@ -1,36 +1,34 @@
-trigger: none   # ❌ disables automatic CI trigger
-pr: none        # ❌ disables pull request trigger
+trigger: none
+pr: none
 
 pool:
   name: Default
 
 steps:
 
-# Step 1: Use Python
 - task: UsePythonVersion@0
   inputs:
     versionSpec: '3.10'
   displayName: 'Use Python 3.10'
 
-# Step 2: Install dependencies
 - script: |
+    cd academic_eval/academic_eval
     python -m pip install --upgrade pip
     pip install -r requirements.txt
   displayName: 'Install dependencies'
 
-# Step 3: Check syntax
 - script: |
+    cd academic_eval/academic_eval
     python -m py_compile app.py
   displayName: 'Check Python syntax'
 
-# Step 4: Run basic app check
 - script: |
+    cd academic_eval/academic_eval
     echo "Running application..."
     python app.py &
-    sleep 5
+    timeout /t 5
   displayName: 'Run Application Test'
 
-# Step 5: Stop app
 - script: |
     echo "Stopping app"
   displayName: 'Stop Application'

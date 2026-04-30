@@ -23,5 +23,5 @@ steps:
   displayName: 'Check Python syntax'
 
 - script: |
-    echo "Build completed successfully"
+    echo "Pipeline executed successfully"
   displayName: 'Final Step'

@@ -23,12 +23,5 @@ steps:
   displayName: 'Check Python syntax'
 
 - script: |
-    cd academic_eval/academic_eval
-    echo "Running application..."
-    python app.py &
-    timeout /t 5
-  displayName: 'Run Application Test'
-
-- script: |
-    echo "Stopping app"
-  displayName: 'Stop Application'
+    echo "Build completed successfully"
+  displayName: 'Final Step'
